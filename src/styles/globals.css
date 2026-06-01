@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --background: 248 250 252;
+  --foreground: 15 23 42;
+  --primary: 15 118 110;
+  --secondary: 21 94 117;
+  --card: 255 255 255;
+  --border: 226 232 240;
+  --muted: 100 116 139;
+  --accent: 192 132 45;
+}
+
+[data-theme="dark"] {
+  --background: 8 15 23;
+  --foreground: 241 245 249;
+  --primary: 45 212 191;
+  --secondary: 125 211 252;
+  --card: 15 23 42;
+  --border: 51 65 85;
+  --muted: 148 163 184;
+  --accent: 245 158 11;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+body::selection {
+  background: rgb(var(--primary) / 0.22);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.section-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.medical-gradient {
+  background:
+    radial-gradient(circle at 18% 18%, rgb(var(--primary) / 0.18), transparent 32%),
+    radial-gradient(circle at 84% 12%, rgb(var(--accent) / 0.12), transparent 30%),
+    linear-gradient(135deg, rgb(var(--background)), rgb(var(--card)));
+}
+
+.focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+}
+
+.focus-ring:focus-visible {
+  outline-color: rgb(var(--primary));
+}
