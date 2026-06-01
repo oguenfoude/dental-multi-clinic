@@ -1,6 +1,6 @@
 import type { ClassValue } from "@/types/ui";
 
-export function cn(...inputs: ClassValue[]) {
+export function cn(...inputs: ClassValue[]):string {
   return inputs.flatMap((input) => {
     if (!input) return [];
     if (typeof input === "string") return [input];
