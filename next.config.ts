@@ -8,7 +8,8 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com"
       }
     ]
-  }
+  },
+  allowedDevOrigins: ["192.168.1.101", "localhost"]
 };
 
 export default nextConfig;

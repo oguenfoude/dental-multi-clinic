@@ -16,6 +16,8 @@ export function ContactSection({ clinic }: { clinic: ClinicConfig }) {
     { label: dictionary.labels.hours, value: clinic.contactInfo.workingHours[locale], Icon: icons.calendar }
   ];
 
+  const mapQuery = encodeURIComponent(clinic.contactInfo.address[locale] + ", France");
+
   return (
     <MotionSection id="contact" className="bg-[rgb(var(--card))] py-20 md:py-28">
       <div className="section-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
@@ -39,12 +41,16 @@ export function ContactSection({ clinic }: { clinic: ClinicConfig }) {
             })}
           </div>
         </div>
-        <MotionDiv variants={fadeUp} className="min-h-[420px] overflow-hidden rounded-[2rem] border border-[rgb(var(--border))] bg-[linear-gradient(135deg,rgb(var(--primary)_/_0.16),rgb(var(--secondary)_/_0.10)),rgb(var(--background))] p-6">
-          <div className="flex h-full min-h-[360px] flex-col items-center justify-center rounded-[1.5rem] border border-dashed border-[rgb(var(--primary)_/_0.38)] text-center">
-            <icons.mapPin size={42} className="text-[rgb(var(--primary))]" aria-hidden="true" />
-            <h3 className="mt-5 text-2xl font-semibold">{dictionary.sections.map}</h3>
-            <p className="mt-3 max-w-md leading-8 text-[rgb(var(--muted))]">{clinic.contactInfo.mapEmbedLabel[locale]}</p>
-          </div>
+        <MotionDiv variants={fadeUp} className="min-h-[420px] overflow-hidden rounded-[2rem] border border-[rgb(var(--border))]">
+          <iframe
+            title={clinic.contactInfo.mapEmbedLabel[locale]}
+            src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+            className="h-full w-full"
+            style={{ border: 0, minHeight: "420px" }}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </MotionDiv>
       </div>
     </MotionSection>

@@ -40,8 +40,9 @@ export function Header({ clinic }: { clinic: ClinicConfig }) {
   return (
     <header className="sticky top-0 z-50 border-b border-[rgb(var(--border)_/_0.72)] bg-[rgb(var(--background)_/_0.82)] backdrop-blur-xl">
       <div className="section-shell flex min-h-20 items-center justify-between gap-4">
-        <a href="#" className="focus-ring flex items-center gap-3 rounded-xl" aria-label={clinic.clinicName[locale]}>
-          <Image src={clinic.logo} alt="" width={156} height={39} priority className="h-9 w-auto text-[rgb(var(--foreground))]" />
+        <a href="#" className="focus-ring flex items-center gap-2.5 rounded-xl" aria-label={clinic.clinicName[locale]}>
+          <Image src="/favicon.svg" alt="" width={36} height={36} priority className="h-9 w-9" />
+          <span className="text-base font-semibold text-[rgb(var(--foreground))]">{clinic.clinicName[locale]}</span>
         </a>
 
         <div className="hidden lg:block">{nav}</div>
@@ -50,7 +51,7 @@ export function Header({ clinic }: { clinic: ClinicConfig }) {
           <LanguageSwitcher />
           <ThemeToggle />
           <a
-            href={`tel:${formatPhoneForLink(clinic.contactInfo.phone)}`}
+            href="#appointment"
             className="focus-ring inline-flex h-11 items-center gap-2 rounded-full bg-[rgb(var(--primary))] px-5 text-sm font-semibold text-[rgb(var(--background))] shadow-lg shadow-[rgb(var(--primary)_/_0.22)] transition hover:-translate-y-0.5"
           >
             <icons.calendar size={17} aria-hidden="true" />
@@ -77,11 +78,12 @@ export function Header({ clinic }: { clinic: ClinicConfig }) {
               <LanguageSwitcher />
               <ThemeToggle />
               <a
-                href={`tel:${formatPhoneForLink(clinic.contactInfo.phone)}`}
+                href="#appointment"
+                onClick={() => setOpen(false)}
                 className="focus-ring inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-[rgb(var(--primary))] px-4 text-sm font-semibold text-[rgb(var(--background))]"
               >
-                <icons.phone size={16} aria-hidden="true" />
-                {dictionary.actions.callNow}
+                <icons.calendar size={16} aria-hidden="true" />
+                {dictionary.actions.bookAppointment}
               </a>
             </div>
           </div>

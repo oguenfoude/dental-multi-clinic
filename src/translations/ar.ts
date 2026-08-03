@@ -49,7 +49,7 @@ export const ar = {
     hours: "المواعيد",
     rating: "تقييم",
     trustedBy: "موثوق من العائلات والمهنيين والمرضى الدوليين",
-    language: "English"
+    language: "Français"
   },
   footer: {
     rights: "جميع الحقوق محفوظة.",

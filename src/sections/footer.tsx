@@ -10,28 +10,63 @@ export function Footer({ clinic }: { clinic: ClinicConfig }) {
   const { dictionary, locale } = useApp();
 
   return (
-    <footer className="border-t border-[rgb(var(--border))] bg-[rgb(var(--card))] py-10">
-      <div className="section-shell flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-        <div>
-          <Image src={clinic.logo} alt="" width={156} height={39} className="h-9 w-auto text-[rgb(var(--foreground))]" />
-          <p className="mt-4 max-w-xl leading-7 text-[rgb(var(--muted))]">{dictionary.footer.platform}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <a href={`tel:${formatPhoneForLink(clinic.contactInfo.phone)}`} className="focus-ring inline-flex size-10 items-center justify-center rounded-full border border-[rgb(var(--border))]">
-            <icons.phone size={18} aria-hidden="true" />
-          </a>
-          <a href={`mailto:${clinic.contactInfo.email}`} className="focus-ring inline-flex size-10 items-center justify-center rounded-full border border-[rgb(var(--border))]">
-            <icons.mail size={18} aria-hidden="true" />
-          </a>
-          {Object.entries(clinic.socialLinks).map(([name, href]) => href ? (
-            <a key={name} href={href} target="_blank" rel="noreferrer" className="focus-ring inline-flex h-10 items-center rounded-full border border-[rgb(var(--border))] px-4 text-sm font-semibold capitalize">
-              {name}
+    <footer className="border-t border-[rgb(var(--border))] bg-[rgb(var(--card))]">
+      <div className="section-shell py-12">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          <div className="lg:col-span-2">
+            <div className="flex items-center gap-2.5">
+              <Image src="/favicon.svg" alt="" width={36} height={36} className="h-9 w-9" />
+              <span className="text-lg font-semibold text-[rgb(var(--foreground))]">{clinic.clinicName[locale]}</span>
+            </div>
+            <p className="mt-4 max-w-md leading-7 text-[rgb(var(--muted))]">{dictionary.footer.platform}</p>
+            <div className="mt-5 flex items-center gap-3">
+              {clinic.socialLinks.facebook && (
+                <a href={clinic.socialLinks.facebook} target="_blank" rel="noreferrer" className="focus-ring inline-flex size-10 items-center justify-center rounded-full border border-[rgb(var(--border))] transition hover:border-[rgb(var(--primary))] hover:text-[rgb(var(--primary))]">
+                  <icons.sparkles size={18} aria-hidden="true" />
+                </a>
+              )}
+              {clinic.socialLinks.instagram && (
+                <a href={clinic.socialLinks.instagram} target="_blank" rel="noreferrer" className="focus-ring inline-flex size-10 items-center justify-center rounded-full border border-[rgb(var(--border))] transition hover:border-[rgb(var(--primary))] hover:text-[rgb(var(--primary))]">
+                  <icons.star size={18} aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-[rgb(var(--foreground))]">{dictionary.labels.contact || "Contact"}</h4>
+            <ul className="mt-4 space-y-3">
+              <li>
+                <a href={`tel:${formatPhoneForLink(clinic.contactInfo.phone)}`} className="flex items-center gap-2 text-sm text-[rgb(var(--muted))] transition hover:text-[rgb(var(--primary))]">
+                  <icons.phone size={16} aria-hidden="true" />
+                  {clinic.contactInfo.phone}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${clinic.contactInfo.email}`} className="flex items-center gap-2 text-sm text-[rgb(var(--muted))] transition hover:text-[rgb(var(--primary))]">
+                  <icons.mail size={16} aria-hidden="true" />
+                  {clinic.contactInfo.email}
+                </a>
+              </li>
+              <li className="flex items-start gap-2 text-sm text-[rgb(var(--muted))]">
+                <icons.mapPin size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+                {clinic.contactInfo.address[locale]}
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-[rgb(var(--foreground))]">{dictionary.labels.hours || "Horaires"}</h4>
+            <p className="mt-4 text-sm text-[rgb(var(--muted))]">{clinic.contactInfo.workingHours[locale]}</p>
+            <a href="#appointment" className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[rgb(var(--primary))] px-5 text-sm font-semibold text-[rgb(var(--background))] transition hover:-translate-y-0.5">
+              {dictionary.actions.bookAppointment}
             </a>
-          ) : null)}
+          </div>
         </div>
       </div>
-      <div className="section-shell mt-8 border-t border-[rgb(var(--border))] pt-6 text-sm text-[rgb(var(--muted))]">
-        © {new Date().getFullYear()} {clinic.clinicName[locale]}. {dictionary.footer.rights}
+
+      <div className="section-shell border-t border-[rgb(var(--border))] py-6 text-center text-sm text-[rgb(var(--muted))]">
+        &copy; {new Date().getFullYear()} {clinic.clinicName[locale]}. {dictionary.footer.rights}
       </div>
     </footer>
   );

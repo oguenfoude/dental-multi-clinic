@@ -1,17 +1,6 @@
-// import { ar } from "./ar";
-// import { en } from "./en";
-// import type { Locale } from "@/types/clinic";
-
-// export const translations = { en, ar };
-
-// export type TranslationDictionary = typeof en;
-
-// export function getDictionary(locale: Locale): TranslationDictionary {
-//   return translations[locale] ?? translations.en;
-// }
-
 import { ar } from "./ar";
 import { en } from "./en";
+import { fr } from "./fr";
 import type { Locale } from "@/types/clinic";
 
 /**
@@ -27,15 +16,17 @@ export type TranslationDictionary = {
     testimonials: string;
     contact: string;
   };
-
-  hero: Record<string, string>;
-  servicesSection: Record<string, string>;
+  actions: Record<string, string>;
+  sections: Record<string, string>;
+  forms: Record<string, string>;
+  labels: Record<string, string>;
   footer: Record<string, string>;
 };
 
 export const translations: Record<Locale, TranslationDictionary> = {
   en,
   ar,
+  fr,
 };
 
 /**

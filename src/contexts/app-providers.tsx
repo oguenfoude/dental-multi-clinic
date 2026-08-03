@@ -20,7 +20,7 @@ type AppContextValue = {
 const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+  const [locale, setLocaleState] = useState<Locale>("fr");
   const [theme, setThemeState] = useState<Theme>("system");
   const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light");
 
@@ -28,7 +28,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     const storedLocale = window.localStorage.getItem("medical-platform-locale") as Locale | null;
     const storedTheme = window.localStorage.getItem("medical-platform-theme") as Theme | null;
 
-    if (storedLocale === "en" || storedLocale === "ar") {
+    if (storedLocale === "en" || storedLocale === "ar" || storedLocale === "fr") {
       setLocaleState(storedLocale);
     }
 
